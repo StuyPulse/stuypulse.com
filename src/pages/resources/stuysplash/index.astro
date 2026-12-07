@@ -1,6 +1,10 @@
 ---
 import PageSite from "@layouts/PageSite.astro";
 import PresentationsAside from "$components/resources/PresentationsAside.astro";
+
+// The schedule is a view-only Canva share link. The embed shows the live design,
+// so edits made in Canva appear here without changing the site.
+const schedule = "https://www.canva.com/design/DAHczah4qzY/mPNrdVBmuM68AFlHHXfgrA/view";
 ---
 
 <PageSite title="StuySplash 2026" description="StuyPulse's annual lecture series is back for 2026! Sign up to attend or present at StuySplash on December 12th.">
@@ -15,13 +19,26 @@ import PresentationsAside from "$components/resources/PresentationsAside.astro";
         with the FRC community at StuySplash on December 12th. All students,
         mentors, parents, and alumni are welcome, and topics range anywhere from
         efficient CAD to building lasting outreach initiatives. In 2025, we had
-        25 presentations and 276 attendees from across 3 states. Signups for
-        presenters and attendees are now open!
+        25 presentations and 276 attendees from across 3 states. Attendee
+        signups are open!
       </p>
       <div class="d-flex flex-wrap gap-3 mb-4">
         <a class="btn btn-danger" href="https://forms.gle/tnJWybez9SDajAnt7">Attendee Sign Up</a>
-        <a class="btn btn-danger" href="https://docs.google.com/forms/d/e/1FAIpQLSfqC0uEmiOw1NMjHvdJKZxJ6xfuuimvwlfqYuV553WP7APFtA/viewform">Presenter Sign Up</a>
       </div>
+      {/* The margin keeps the heading below the fixed navbar when linked to as #schedule. */}
+      <h2 class="h3" id="schedule" style="scroll-margin-top: 80px;">Schedule</h2>
+      <p>
+        <a href={schedule} target="_blank" rel="noopener noreferrer">Open the schedule on Canva ↗</a>
+      </p>
+      <iframe
+        src={`${schedule}?embed`}
+        title="StuySplash 2026 schedule"
+        loading="lazy"
+        allow="fullscreen"
+        allowfullscreen
+        class="d-block mb-4"
+        style="border: 0; width: 100%; max-width: 600px; aspect-ratio: 4 / 5; height: auto;"
+      ></iframe>
       <p><a href="/resources/stuysplash/2025/">View past presentations from StuySplash 2025</a></p>
     </div>
   </div>
