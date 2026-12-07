@@ -9,6 +9,11 @@ export interface Props {
 }
 
 const year = Astro.props;
+
+// This year's StuySplash has its own page until its talks are added as a year
+// file in src/content/stuysplash. Once that file exists, the list covers it.
+const CURRENT_YEAR = "2026";
+const showCurrentYear = !history.some((entry) => entry.slug === CURRENT_YEAR);
 ---
 <style>
   p {
@@ -73,6 +78,15 @@ const year = Astro.props;
       <div class="accordion-body pt-1">
         <hr class="mt-1 mb-2" />
 
+        {
+          showCurrentYear && (
+            <a href="/resources/stuysplash/">
+              <div class={"row no-gutters align-items-center" + (year.activeYear == CURRENT_YEAR ? " activeYear" : "")}>
+                <p class="mb-0">{CURRENT_YEAR}</p>
+              </div>
+            </a>
+          )
+        }
         {
           sortedHistory.map((entry) => (
             <a href={"/resources/stuysplash/"+entry.slug}>
