@@ -22,3 +22,6 @@
 - url: https://github.com/StuyPulse
   name: GitHub
   icon: /icons/github.svg
+- url: https://linktr.ee/stuypulse
+  name: Linktree
+  icon: /icons/linktree.svg
